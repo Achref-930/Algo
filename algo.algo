@@ -1,0 +1,42 @@
+// 1. Initialization
+SET Length_Counter TO 0
+SET Word_Counter TO 0
+SET Vowel_Counter TO 0
+SET Word_Started TO FALSE // Helper flag to handle the first word and trailing spaces
+
+// 2. Main Loop
+READ Character // Read the first character
+
+WHILE Character IS NOT '.' DO
+    // Increment Total Length
+    Length_Counter = Length_Counter + 1
+
+    // Check for Vowels (Case-insensitive)
+    IF Character IS 'a' OR 'e' OR 'i' OR 'o' OR 'u' OR 'A' OR 'E' OR 'I' OR 'O' OR 'U' THEN
+        Vowel_Counter = Vowel_Counter + 1
+    END IF
+
+    // Check for Word Count Logic
+    IF Character IS NOT ' ' THEN
+        // We are currently reading part of a word
+        IF Word_Started IS FALSE THEN
+            // This is the start of a new word (or the first word)
+            Word_Counter = Word_Counter + 1
+            Word_Started = TRUE
+        END IF
+    ELSE // Character IS a space ' '
+        // The word has just ended (or we are between words)
+        Word_Started = FALSE // Reset flag, next non-space character will be a new word
+    END IF
+
+    // Read the next character
+    READ Character
+END WHILE
+
+// 3. Finalization (Include the final point in the length)
+Length_Counter = Length_Counter + 1 // Add 1 for the final period '.'
+
+// 4. Output Results
+DISPLAY "The length of the sentence is: " + Length_Counter
+DISPLAY "The number of words is: " + Word_Counter
+DISPLAY "The number of vowels is: " + Vowel_Counter

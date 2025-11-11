@@ -1,0 +1,88 @@
+SENTENCE ANALYSIS ALGORITHM
+
+OVERVIEW
+
+This algorithm is designed to read an input sentence, character by character, until it encounters a terminating period (.). Its primary goal is to perform three simultaneous analyses using separate counter variables:
+
+Calculate the total length of the sentence (including spaces and the final period).
+
+Count the number of words (assuming words are separated by a single space).
+
+Determine the total number of vowels (case-insensitive).
+
+CORE VARIABLES
+
+Length_Counter: Tracks the total character count. (Integer)
+
+Word_Counter: Tracks the number of complete words. (Integer)
+
+Vowel_Counter: Tracks the number of vowels (A, E, I, O, U) regardless of case. (Integer)
+
+Word_Started: Helper flag; TRUE if the current character is part of a word, FALSE otherwise. (Boolean)
+
+ALGORITHM (PSEUDOCODE)
+
+// 1. Initialization
+SET Length_Counter TO 0
+SET Word_Counter TO 0
+SET Vowel_Counter TO 0
+SET Word_Started TO FALSE
+
+// 2. Main Loop
+READ Character // Read the first character
+
+WHILE Character IS NOT '.' DO
+// Increment Total Length
+Length_Counter = Length_Counter + 1
+
+// Check for Vowels (Case-insensitive)
+IF Character IS 'a' OR 'e' OR 'i' OR 'o' OR 'u' OR 'A' OR 'E' OR 'I' OR 'O' OR 'U' THEN
+    Vowel_Counter = Vowel_Counter + 1
+END IF
+
+// Check for Word Count Logic
+IF Character IS NOT ' ' THEN
+    // If we are not currently in a word, this non-space character
+    // marks the START of a NEW word.
+    IF Word_Started IS FALSE THEN
+        Word_Counter = Word_Counter + 1
+        Word_Started = TRUE
+    END IF
+ELSE // Character IS a space ' '
+    // A space terminates the current word sequence.
+    Word_Started = FALSE
+END IF
+
+// Read the next character
+READ Character
+
+
+END WHILE
+
+// 3. Finalization
+Length_Counter = Length_Counter + 1 // Include the final period '.'
+
+// 4. Output Results
+DISPLAY "The length of the sentence is: " + Length_Counter
+DISPLAY "The number of words is: " + Word_Counter
+DISPLAY "The number of vowels is: " + Vowel_Counter
+
+DETAILED LOGIC EXPLANATION
+
+Character Length
+
+The Length_Counter is incremented once for every character before the loop terminates. A crucial step after the loop is to increment it one final time to ensure the terminating period (.) is included in the final sentence length.
+
+Vowel Count
+
+The Vowel_Counter uses a direct conditional check inside the loop. It checks the current character against all 10 possible vowel instances (five lowercase and five uppercase) to ensure the count is case-insensitive.
+
+Word Count
+
+The Word_Counter logic is designed to count a word only at its starting character, not for every letter within it.
+
+Start of Word: The Word_Counter increments only when a non-space character is encountered AND the Word_Started flag is currently FALSE. This means the code has just crossed the boundary from a space into a word.
+
+Inside Word: Once a word starts, Word_Started is set to TRUE, preventing further increments until a space is found.
+
+End of Word: When a space is encountered, Word_Started is reset to FALSE, priming the algorithm to count the next non-space character as a new word.
